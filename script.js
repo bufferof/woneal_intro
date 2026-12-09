@@ -18,7 +18,7 @@
     const label = dark ? '라이트 모드로 전환' : '다크 모드로 전환';
     themeButton.title = label;
     themeButton.setAttribute('aria-label', label);
-    themeMeta.content = dark ? '#151d28' : '#f6f5ef';
+    themeMeta.content = getComputedStyle(root).backgroundColor;
   }
   function followPreference() {
     applyTheme(savedTheme() || (systemTheme.matches ? 'dark' : 'light'));
@@ -34,39 +34,55 @@
     applyTheme(next);
   });
 
-  const menuButton = document.getElementById('mobile-menu-toggle');
-  const menu = document.getElementById('nav-links');
-  const links = [...menu.querySelectorAll('a')];
-  const masthead = document.querySelector('.masthead');
-  const mobile = matchMedia('(max-width: 760px)');
+  const contents = document.getElementById('nav-links');
+  const header = contents.closest('header');
+  const links = [...contents.querySelectorAll('a')];
+  const sections = links.map(link => document.getElementById(link.hash.slice(1)));
+  const mobile = matchMedia('(max-width: 52em)');
+  let current;
 
-  function setMenu(open, returnFocus = false) {
-    menu.classList.toggle('is-open', open);
-    menuButton.setAttribute('aria-expanded', String(open));
-    menuButton.setAttribute('aria-label', open ? '메뉴 닫기' : '메뉴 열기');
-    menuButton.querySelector('use').setAttribute('href', open ? '#i-close' : '#i-menu');
-    if (open) links[0].focus();
-    else if (returnFocus) menuButton.focus();
+  function positionMenuMarker() {
+    const activeLink = contents.querySelector('[aria-current]');
+    if (!activeLink) return;
+    contents.style.setProperty('--marker-x', activeLink.offsetLeft + 'px');
+    contents.style.setProperty('--marker-y', (activeLink.offsetTop + activeLink.offsetHeight / 2) + 'px');
+    contents.style.setProperty('--marker-width', activeLink.offsetWidth + 'px');
   }
-  menuButton.addEventListener('click', () => setMenu(!menu.classList.contains('is-open')));
-  links.forEach(link => link.addEventListener('click', () => {
-    if (!menu.classList.contains('is-open')) return;
-    setMenu(false);
-    const section = document.getElementById(link.hash.slice(1));
-    section.tabIndex = -1;
-    section.focus({ preventScroll: true });
-  }));
-  document.addEventListener('keydown', event => {
-    if (event.key === 'Escape' && menu.classList.contains('is-open')) setMenu(false, true);
-  });
-  function closeOutside(event) {
-    if (menu.classList.contains('is-open') && !masthead.contains(event.target)) setMenu(false);
-  }
-  document.addEventListener('pointerdown', closeOutside);
-  document.addEventListener('focusin', closeOutside);
-  mobile.addEventListener('change', () => setMenu(false));
 
-  const tabs = [...document.querySelectorAll('.stack-tab')];
+  function measureHeader() {
+    const height = mobile.matches ? header.getBoundingClientRect().height : 0;
+    root.style.setProperty('--header-height', height + 'px');
+    positionMenuMarker();
+  }
+
+  function showSection(section, focus = false) {
+    if (current === section) return;
+    const moveFocus = focus || current?.contains(document.activeElement);
+    current = section;
+    sections.forEach((item, index) => {
+      item.hidden = item !== current;
+      if (item === current) links[index].setAttribute('aria-current', 'location');
+      else links[index].removeAttribute('aria-current');
+    });
+    positionMenuMarker();
+    if (moveFocus) section.querySelector('h1, h2').focus({ preventScroll: true });
+  }
+
+  if ('ResizeObserver' in window) {
+    const observer = new ResizeObserver(measureHeader);
+    observer.observe(header);
+    links.forEach(link => observer.observe(link));
+  }
+  window.addEventListener('resize', measureHeader);
+
+  const tabList = document.querySelector('.stack-tabs');
+  const tabs = [...tabList.querySelectorAll('.stack-tab')];
+  const verticalTabs = matchMedia('(min-width: 64em)');
+  function setTabOrientation() {
+    tabList.setAttribute('aria-orientation', verticalTabs.matches ? 'vertical' : 'horizontal');
+  }
+  verticalTabs.addEventListener('change', setTabOrientation);
+  setTabOrientation();
   function selectTab(active) {
     tabs.forEach(tab => {
       const selected = tab === active;
@@ -82,6 +98,14 @@
       switch (event.key) {
         case 'ArrowRight': next = (index + 1) % tabs.length; break;
         case 'ArrowLeft': next = (index + tabs.length - 1) % tabs.length; break;
+        case 'ArrowDown':
+          if (!verticalTabs.matches) return;
+          next = (index + 1) % tabs.length;
+          break;
+        case 'ArrowUp':
+          if (!verticalTabs.matches) return;
+          next = (index + tabs.length - 1) % tabs.length;
+          break;
         case 'Home': next = 0; break;
         case 'End': next = tabs.length - 1; break;
         default: return;
@@ -94,57 +118,113 @@
   selectTab(tabs[0]);
   root.classList.add('tabs-ready');
 
-  // Related-project links and shared fragments should land on the complete entry.
-  function openProject(hash) {
-    const target = document.getElementById(hash.slice(1));
-    if (target?.matches('details.project-entry')) target.open = true;
-  }
-  window.addEventListener('hashchange', () => openProject(location.hash));
-  document.querySelectorAll('.related a').forEach(link => {
-    link.addEventListener('click', () => openProject(link.hash));
-  });
-  openProject(location.hash);
-
-  const sections = links.map(link => document.getElementById(link.hash.slice(1)));
-  let frame = 0;
-  function markCurrent() {
-    const top = masthead.getBoundingClientRect().height + 40;
-    let index = -1;
-    let latestTop = -Infinity;
-    sections.forEach((section, i) => {
-      const position = section.getBoundingClientRect().top;
-      if (position > top) return;
-      // Introduction and awards share a row on desktop. Honor the section link used.
-      if (position > latestTop + 1 || (Math.abs(position - latestTop) <= 1 && location.hash === links[i].hash)) {
-        index = i;
-        latestTop = position;
-      }
-    });
-    const maxScroll = Math.max(0, root.scrollHeight - window.innerHeight);
-    if (window.scrollY >= maxScroll - 2) {
-      index = links.length - 1;
-      // Adjacent sections near the footer can share the same final scroll position.
-      const requested = links.findIndex(link => link.hash === location.hash);
-      if (requested >= 0) {
-        const padding = parseFloat(getComputedStyle(root).scrollPaddingTop) || 0;
-        const destination = window.scrollY + sections[requested].getBoundingClientRect().top - padding;
-        if (destination >= maxScroll - 2) index = requested;
-      }
+  function revealTarget(target) {
+    const section = target?.closest('main > section') || (target?.id === 'main' && current) || sections[0];
+    showSection(section);
+    const panel = target?.closest('.stack-output');
+    if (panel) selectTab(document.getElementById(panel.getAttribute('aria-labelledby')));
+    const project = target?.closest('.project-entry');
+    const note = project?.querySelector('.project-note, .archive-entry');
+    if (note) note.open = true;
+    for (let ancestor = target?.closest('details'); ancestor; ancestor = ancestor.parentElement?.closest('details')) {
+      ancestor.open = true;
     }
-    links.forEach((link, i) => {
-      if (i === index) link.setAttribute('aria-current', 'location');
-      else link.removeAttribute('aria-current');
-    });
-    frame = 0;
   }
-  function scheduleCurrent() {
-    if (!frame) frame = requestAnimationFrame(markCurrent);
+
+  function followFragment() {
+    const target = document.getElementById(location.hash.slice(1));
+    revealTarget(target);
+    if (target) target.scrollIntoView({ block: 'start' });
+    else window.scrollTo(0, 0);
   }
-  window.addEventListener('scroll', scheduleCurrent, { passive: true });
-  window.addEventListener('resize', scheduleCurrent);
-  window.addEventListener('hashchange', scheduleCurrent);
-  document.querySelectorAll('.project-entry').forEach(entry => entry.addEventListener('toggle', scheduleCurrent));
-  markCurrent();
+  // Reveal the destination before the browser handles the link and its history.
+  document.addEventListener('click', event => {
+    const link = event.target.closest?.('a[href^="#"]');
+    if (!link || event.defaultPrevented || event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+    const target = document.getElementById(link.hash.slice(1));
+    if (target) revealTarget(target);
+  });
+  window.addEventListener('hashchange', followFragment);
+
+  function atEdge(direction) {
+    return direction < 0 ? scrollY <= 1 : scrollY + root.clientHeight >= root.scrollHeight - 1;
+  }
+  function adjacent(direction) {
+    return sections[sections.indexOf(current) + direction];
+  }
+  function turnTo(section, direction, focus = false) {
+    showSection(section, focus);
+    // Enter a long section at the edge the reader came from.
+    window.scrollTo(0, direction < 0 ? root.scrollHeight : 0);
+    history.replaceState(history.state, '', '#' + section.id);
+  }
+  function scrollingMenu(target) {
+    return target instanceof Element && header.contains(target) && header.scrollHeight > header.clientHeight + 1;
+  }
+
+  // One wheel burst can turn one page. A burst started within long content
+  // stays in that content, including its momentum after reaching the edge.
+  let lastWheel = -Infinity;
+  let wheelDirection = 0;
+  let wheelDistance = 0;
+  let wheelTarget;
+  let wheelClaimed = false;
+  window.addEventListener('wheel', event => {
+    if (event.defaultPrevented || event.ctrlKey || event.metaKey || event.shiftKey || scrollingMenu(event.target) || Math.abs(event.deltaY) <= Math.abs(event.deltaX)) return;
+    const direction = Math.sign(event.deltaY);
+    if (direction !== wheelDirection || event.timeStamp - lastWheel > 180) {
+      wheelDirection = direction;
+      wheelDistance = 0;
+      wheelTarget = atEdge(direction) && adjacent(direction);
+      wheelClaimed = Boolean(wheelTarget);
+    }
+    lastWheel = event.timeStamp;
+    if (!wheelClaimed) return;
+    event.preventDefault();
+    const unit = event.deltaMode === 1 ? 16 : event.deltaMode === 2 ? root.clientHeight : 1;
+    wheelDistance += Math.abs(event.deltaY) * unit;
+    if (wheelTarget && wheelDistance >= 28) {
+      if (wheelTarget === adjacent(direction)) turnTo(wheelTarget, direction);
+      wheelTarget = null;
+    }
+  }, { passive: false });
+
+  let touchStart;
+  window.addEventListener('touchstart', event => {
+    touchStart = null;
+    if (event.touches.length !== 1 || window.visualViewport?.scale > 1.01 || scrollingMenu(event.target)) return;
+    const point = event.touches[0];
+    touchStart = { x: point.clientX, y: point.clientY, up: atEdge(-1), down: atEdge(1) };
+  }, { passive: true });
+  window.addEventListener('touchcancel', () => { touchStart = null; }, { passive: true });
+  window.addEventListener('touchend', event => {
+    const start = touchStart;
+    touchStart = null;
+    if (!start || event.touches.length) return;
+    const point = event.changedTouches[0];
+    const travel = start.y - point.clientY;
+    if (Math.abs(travel) < 40 || Math.abs(travel) <= Math.abs(start.x - point.clientX)) return;
+    const direction = Math.sign(travel);
+    const next = adjacent(direction);
+    if (next && (direction > 0 ? start.down : start.up)) turnTo(next, direction);
+  }, { passive: true });
+
+  window.addEventListener('keydown', event => {
+    const control = event.target instanceof Element ? event.target : null;
+    if (event.defaultPrevented || event.altKey || event.ctrlKey || event.metaKey || control?.closest('input, textarea, select, [contenteditable="true"]')) return;
+    const space = event.key === ' ';
+    if (space && control?.closest('button, summary, a')) return;
+    if ((!space && event.shiftKey) || scrollingMenu(control)) return;
+    let direction;
+    if (space) direction = event.shiftKey ? -1 : 1;
+    else if (['PageDown', 'ArrowDown'].includes(event.key)) direction = 1;
+    else if (['PageUp', 'ArrowUp'].includes(event.key)) direction = -1;
+    else return;
+    const next = adjacent(direction);
+    if (!next || !atEdge(direction)) return;
+    event.preventDefault();
+    if (!event.repeat) turnTo(next, direction, true);
+  });
 
   const email = document.querySelector('.email-link');
   const copyButton = document.getElementById('copy-email');
@@ -165,5 +245,7 @@
     }
     copyTimer = setTimeout(() => { copyStatus.textContent = ''; }, 4000);
   });
-  root.classList.add('enhanced');
+  root.classList.add('enhanced', 'section-navigation');
+  measureHeader();
+  followFragment();
 })();

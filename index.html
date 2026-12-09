@@ -3,14 +3,14 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="선린인터넷고등학교에서 정보보호를 공부하는 정원일의 포트폴리오. 직접 구성한 서버, 네트워크, 클라우드 프로젝트를 기록합니다.">
-  <meta name="theme-color" content="#f6f5ef">
+  <meta name="description" content="선린인터넷고등학교에서 정보보호를 공부하는 정원일의 포트폴리오. 시스템 엔지니어를 준비하며 쌓은 수상 이력과 인프라 구축 경험을 소개합니다.">
+  <meta name="theme-color" content="#eeebe4">
   <meta property="og:title" content="정원일 포트폴리오">
-  <meta property="og:description" content="호스팅 VM 모니터링부터 하이브리드 재해 복구까지, 정원일의 인프라 구축 기록입니다.">
+  <meta property="og:description" content="시스템 엔지니어를 준비하는 정원일의 소개와 수상 기록, 사내망 구축과 하이브리드 재해 복구 프로젝트를 담았습니다.">
   <meta property="og:type" content="website">
   <meta property="og:locale" content="ko_KR">
   <meta property="og:image" content="share.jpg">
-  <meta property="og:image:alt" content="정원일의 인프라 작업 노트. 시스템 엔지니어 지망생 정원일의 포트폴리오.">
+  <meta property="og:image:alt" content="정원일, 시스템 엔지니어 지망생. 선린인터넷고등학교 정보보호과 120기.">
   <meta name="twitter:card" content="summary_large_image">
   <title>정원일 포트폴리오 | WONEAL</title>
   <link rel="icon" type="image/svg+xml" href="favicon.svg">
@@ -30,153 +30,202 @@
 <body id="top">
 <svg class="symbols" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
   <symbol id="i-out" viewBox="0 0 24 24"><path d="M6 18 18 6M6 6h12v12"/></symbol>
-  <symbol id="i-down" viewBox="0 0 24 24"><path d="M12 4v15m-7-7 7 7 7-7"/></symbol>
   <symbol id="i-up" viewBox="0 0 24 24"><path d="M12 20V5m-7 7 7-7 7 7"/></symbol>
   <symbol id="i-theme" viewBox="0 0 24 24"><circle cx="12" cy="12" r="7.7"/><path d="M12 4.3a7.7 7.7 0 0 1 0 15.4Z" fill="currentColor" stroke="none"/></symbol>
-  <symbol id="i-menu" viewBox="0 0 24 24"><path d="M3 8h18M3 16h18"/></symbol>
-  <symbol id="i-close" viewBox="0 0 24 24"><path d="m5 5 14 14M19 5 5 19"/></symbol>
+  <symbol id="i-chevron" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
   <symbol id="i-copy" viewBox="0 0 24 24"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M15 8V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h3"/></symbol>
 </svg>
 <a class="skip-link" href="#main">본문으로 이동</a>
-<header class="site-header">
-  <div class="wrap masthead">
-    <a class="wordmark" href="#top" aria-label="정원일 포트폴리오, 맨 위로">woneal</a>
-    <nav id="nav-links" aria-label="페이지 메뉴">
-      <a href="#work">프로젝트</a><a href="#stack">기술</a><a href="#about">소개</a><a href="#awards">수상</a><a href="#contact">연락처</a>
-    </nav>
-    <div class="nav-tools">
+<div class="resume">
+  <header class="identity-rail">
+    <div class="rail-brand">
+      <a class="wordmark" href="#top" aria-label="정원일의 포트폴리오, 처음으로">woneal</a>
       <button type="button" class="icon-button" id="theme-switch" aria-label="다크 모드로 전환" title="다크 모드로 전환"><svg class="icon" aria-hidden="true"><use href="#i-theme"/></svg></button>
-      <button type="button" class="icon-button" id="mobile-menu-toggle" aria-label="메뉴 열기" aria-expanded="false" aria-controls="nav-links"><svg class="icon" aria-hidden="true"><use href="#i-menu"/></svg></button>
     </div>
-  </div>
-</header>
-<main id="main" tabindex="-1">
-  <section class="cover wrap" aria-labelledby="hero-title">
-    <div class="cover-heading">
-      <p class="role">시스템 엔지니어 지망생</p>
-      <h1 id="hero-title"><span class="cover-name">정원일의</span> <span class="cover-subject">포트폴리오</span></h1>
-    </div>
-    <div class="cover-copy">
-      <p class="intro">선린인터넷고등학교 정보보호과에 다닙니다.</p>
-      <p class="intro">온프레미스, 클라우드 인프라를 공부하고 일상에 적용합니다</p>
-      <div class="hero-links">
-        <a class="primary-link" href="#work">프로젝트 보기<svg class="icon" aria-hidden="true"><use href="#i-down"/></svg></a>
-        <a class="text-link" href="https://github.com/bufferof" target="_blank" rel="noopener noreferrer">GitHub<svg class="icon" aria-hidden="true"><use href="#i-out"/></svg></a>
-      </div>
-    </div>
-  </section>
+    <nav id="nav-links" class="contents" aria-label="이력서 목차">
+      <a href="#about">소개</a>
+      <a href="#awards">수상 기록</a>
+      <a href="#work">대표 프로젝트</a>
+      <a href="#stack">기술 경험</a>
+    </nav>
+  </header>
 
-  <section class="work-section wrap" id="work" aria-labelledby="work-title">
-    <header class="work-heading"><h2 class="section-title" id="work-title">프로젝트</h2><a class="text-link" href="#project-grid">다른 작업 6건<svg class="icon" aria-hidden="true"><use href="#i-down"/></svg></a></header>
-    <div class="work-spread">
-      <article class="network-story story" id="p1" aria-labelledby="p1-title">
-        <p class="story-domain">사내 인프라</p>
-        <h3 id="p1-title">본사-지사 가상 사내망 구축</h3>
-        <p class="project-description">Cisco 계열 레거시 장비를 활용해 본사, 지사, 외부망으로 구성된 가상 기업 인프라를 구축하였습니다.</p>
-        <figure class="network-sketch" aria-labelledby="net-caption">
-              <div class="net-drawing" aria-hidden="true">
-                <div class="branch-site"><span class="equipment"><i></i><i></i></span><span>본사</span></div>
-                <div class="net-line"></div>
-                <div class="branch-site"><span class="wan-symbol">◎</span><span>외부망</span></div>
-                <div class="net-line"></div>
-                <div class="branch-site"><span class="equipment"><i></i></span><span>지사</span></div>
-              </div>
-              <figcaption id="net-caption"><span class="sr-only">본사 · 외부망 · 지사로 나눈 실습 환경의 개념도. </span>Cisco 장비 · Debian 서버 · 서비스 자동화</figcaption>
+  <main id="main" class="resume-main" tabindex="-1">
+    <section class="profile" id="about" aria-labelledby="hero-title">
+      <div class="section-body">
+        <header class="profile-heading" id="about-title">
+          <h1 id="hero-title" tabindex="-1">정원일</h1>
+          <p class="role">시스템 엔지니어 지망생</p>
+          <p class="school">선린인터넷고등학교 <span>정보보호과 120기</span></p>
+        </header>
+        <div class="profile-story">
+          <p class="bio-lead">처음 보는 기술은 가상 머신에 직접 설치해 보는 편입니다.</p>
+          <p class="bio-text">온프레미스와 클라우드를 연결하고, 장애가 난 서비스를 복구하는 연습을 합니다.</p>
+          <details class="profile-more">
+            <summary>학업과 관심 분야<svg class="icon" aria-hidden="true"><use href="#i-chevron"/></svg></summary>
+            <div class="detail-content">
+              <p>2025년 입학, 재학 중</p>
+              <p>시스템 엔지니어링, 네트워크 인프라, 클라우드, 가상화, 모니터링과 관측, 보안에 관심이 있습니다.</p>
+            </div>
+          </details>
+        </div>
+        <address id="contact" class="contact" aria-label="연락처">
+          <div class="email-row">
+            <a class="email-link" href="mailto:hewantsone@gmail.com">hewantsone@gmail.com</a>
+            <button type="button" id="copy-email" class="icon-button" title="이메일 주소 복사" aria-label="이메일 주소 복사"><svg class="icon" aria-hidden="true"><use href="#i-copy"/></svg></button>
+          </div>
+          <a class="github-link" href="https://github.com/bufferof" target="_blank" rel="noopener noreferrer" aria-label="GitHub 프로필, bufferof">GitHub<svg class="icon" aria-hidden="true"><use href="#i-out"/></svg></a>
+          <p class="copy-status" id="copy-status" role="status"></p>
+        </address>
+      </div>
+      <div class="section-end"><a class="next-link" href="#awards" aria-label="다음 섹션, 수상 기록" title="수상 기록으로 이동"><svg class="icon" aria-hidden="true"><use href="#i-up"/></svg></a></div>
+    </section>
+
+    <section class="honors" id="awards" aria-labelledby="awards-title">
+      <div class="section-body">
+        <h2 id="awards-title" tabindex="-1">수상 기록</h2>
+        <div class="award-list">
+          <div class="award-year">
+            <h3><time datetime="2026">2026</time></h3>
+            <ul>
+              <li><strong class="award-event">전국기능경기대회</strong><b class="award-result">장려상 <span>(9등)</span></b></li>
+              <li><strong class="award-event">서울시 지방기능경기대회</strong><b class="award-result">동메달 <span>(3등)</span></b></li>
+              <li><strong class="award-event">전국기능경기대회 공모전</strong><b class="award-result">2위</b></li>
+              <li><strong class="award-event">네트워킹 캠프</strong><b class="award-result">1위</b></li>
+            </ul>
+          </div>
+          <div class="award-year">
+            <h3><time datetime="2025">2025</time></h3>
+            <ul><li><strong class="award-event">교내 정보보안 프로젝트</strong><b class="award-result">2등</b></li></ul>
+          </div>
+        </div>
+        <details class="award-notes">
+          <summary>대회 세부 내용<svg class="icon" aria-hidden="true"><use href="#i-chevron"/></svg></summary>
+          <dl class="detail-list">
+            <div><dt>기능경기대회</dt><dd>IT네트워크시스템 직종과 해당 직종의 공모전</dd></div>
+            <div><dt>네트워킹 캠프</dt><dd>교내 인프라 구축대회</dd></div>
+            <div><dt>교내 정보보안 프로젝트</dt><dd>IPTIME 취약점 분석을 기반으로 한 미라이봇넷 프로그램 제작</dd></div>
+          </dl>
+        </details>
+      </div>
+      <div class="section-end"><a class="next-link" href="#work" aria-label="다음 섹션, 대표 프로젝트" title="대표 프로젝트로 이동"><svg class="icon" aria-hidden="true"><use href="#i-up"/></svg></a></div>
+    </section>
+
+    <section class="work-section" id="work" aria-labelledby="work-title">
+      <div class="section-body">
+        <h2 id="work-title" tabindex="-1">대표 프로젝트</h2>
+        <div id="project-grid">
+          <article class="project-entry featured network-case" id="p1" aria-labelledby="p1-title">
+            <h3 id="p1-title">본사·지사 가상 사내망</h3>
+            <p class="project-description">Cisco 장비로 망을 나누고, Debian 서버에 사내 서비스를 구성했습니다.</p>
+            <figure class="network-figure" aria-label="가상 사내망 구성도">
+              <ol class="network-path" aria-label="가상 사내망의 세 구간"><li>본사망</li><li>외부망</li><li>지사망</li></ol>
             </figure>
-        <details class="tool-fold"><summary>사용 기술<span class="disclosure-mark" aria-hidden="true"></span></summary>
-              <ul class="inline-list project-stack" aria-label="사용 기술"><li>Cisco</li><li>Debian</li><li>BIND9</li><li>Ansible</li><li>Samba AD DC</li><li>Postfix</li><li>Dovecot</li><li>NFS</li><li>iSCSI</li><li>Nginx</li></ul>
+            <details class="project-note">
+              <summary>구축 환경<svg class="icon" aria-hidden="true"><use href="#i-chevron"/></svg></summary>
+              <div class="detail-content">
+                <p id="net-caption">Cisco 계열 레거시 장비 · Debian 서버 · 서비스 자동화</p>
+                <ul class="project-stack" aria-label="사용 기술"><li>Cisco</li><li>Debian</li><li>BIND9</li><li>Ansible</li><li>Samba AD DC</li><li>Postfix</li><li>Dovecot</li><li>NFS</li><li>iSCSI</li><li>Nginx</li></ul>
+              </div>
             </details>
-      </article>
-      <article class="dr-story story" id="p2" aria-labelledby="p2-title">
-        <p class="story-domain">재해 복구</p>
-        <h3 id="p2-title">클라우드·온프레미스 하이브리드 DR 환경 구축</h3>
-        <p class="project-description">Oracle Cloud와 Proxmox를 이용한 Pilot Light 방식의 재해 복구 환경을 구성했습니다.</p>
-        <dl class="dr-spec" aria-label="Pilot Light 방식의 원리">
-          <div><dt>평상시</dt><dd>복구에 필요한 핵심 구성만 유지</dd></div>
-          <div><dt>장애 시</dt><dd>대기 자원을 가동하고 서비스를 복구</dd></div>
-        </dl>
-        <details class="tool-fold"><summary>사용 기술<span class="disclosure-mark" aria-hidden="true"></span></summary>
-              <ul class="inline-list project-stack" aria-label="사용 기술"><li>Oracle Cloud</li><li>Proxmox</li><li>Cloudflare DNS</li><li>Nginx</li><li>Ubuntu</li></ul>
-            </details>
-      </article>
-    </div>
-    <div class="archive" id="project-grid">
-      <h3>다른 작업</h3>
-      <div class="project-ledger">
-        <details class="project-entry" id="monitoring">
-          <summary><span class="project-type">모니터링</span><span class="entry-heading"><span class="entry-title">호스팅 서비스 모니터링 시스템</span></span><span class="disclosure-mark" aria-hidden="true"></span></summary>
-          <div class="entry-body">
-            <p class="project-description">Proxmox 가상 머신의 CPU와 메모리를 Prometheus로 수집해 Grafana에서 확인했습니다. Uptime Kuma로 서비스 응답을 점검하고, Alertmanager의 장애 알림은 Discord Webhook으로 받도록 구성했습니다.</p>
-            <ul class="inline-list project-stack" aria-label="사용 기술"><li>Proxmox</li><li>Prometheus</li><li>Grafana</li><li>Uptime Kuma</li><li>Alertmanager</li><li>Discord Webhook</li><li>Ubuntu</li></ul>
-            <a class="text-link entry-link" href="https://vanilla-soccer-414.notion.site/Prometheus-Grafana-Uptime-Kuma-R730XD-396c326597138022b945f5d85a40b128?source=copy_link" target="_blank" rel="noopener noreferrer">Notion 구축 기록<svg class="icon" aria-hidden="true"><use href="#i-out"/></svg></a>
-          </div>
-        </details>
-        <details class="project-entry" id="p3">
-          <summary>
-            <span class="project-type">신호 분석</span>
-            <span class="entry-heading"><span class="entry-title">유선 네트워크 신호 분석</span></span>
-            <span class="disclosure-mark" aria-hidden="true"></span>
-          </summary>
-          <div class="entry-body">
-            <p class="project-description">FFT를 활용해 이더넷 Bitrate의 주파수 성분을 분석하고 코사인파를 재구성했습니다.</p>
-            <ul class="inline-list project-stack" aria-label="사용 기술"><li>FFT</li><li>Python</li><li>iperf3</li></ul>
-          <a class="text-link entry-link" href="https://docs.google.com/presentation/d/1VvalYrbpwdchXK8Mr6dPP7ACXfKQjgiH/edit?usp=sharing&amp;ouid=101642584827411199881&amp;rtpof=true&amp;sd=true" target="_blank" rel="noopener noreferrer">발표 자료<svg class="icon" aria-hidden="true"><use href="#i-out"/></svg></a>
-          </div>
-        </details>
-        <details class="project-entry" id="p4">
-          <summary>
-            <span class="project-type">보안</span>
-            <span class="entry-heading"><span class="entry-title">BB84 양자암호 통신 시뮬레이션 웹 개발</span></span>
-            <span class="disclosure-mark" aria-hidden="true"></span>
-          </summary>
-          <div class="entry-body">
-            <p class="project-description">BB84 양자 키 분배 프로토콜을 웹에서 시뮬레이션하고 시연하는 프로그램을 제작했습니다.</p>
-            <ul class="inline-list project-stack" aria-label="사용 기술"><li>Node.js</li><li>WebSocket</li></ul>
-          <a class="text-link entry-link" href="https://github.com/bufferof/BB84-Quantum-Cryptography-Communication-Simulation-Web" target="_blank" rel="noopener noreferrer">GitHub 저장소<svg class="icon" aria-hidden="true"><use href="#i-out"/></svg></a>
-          </div>
-        </details>
-        <details class="project-entry" id="p5">
-          <summary>
-            <span class="project-type">가상화</span>
-            <span class="entry-heading"><span class="entry-title">VMware → Proxmox 마이그레이션 툴</span><span class="ongoing">진행 중</span></span>
-            <span class="disclosure-mark" aria-hidden="true"></span>
-          </summary>
-          <div class="entry-body">
-            <p class="project-description">VMware VM을 Proxmox VM으로 더 간편하게 옮기기 위한 GUI 도구를 제작하고 있습니다.</p>
-            <ul class="inline-list project-stack" aria-label="사용 기술"><li>C++</li><li>Proxmox</li><li>VMware</li><li>Qt GUI</li></ul>
-          </div>
-        </details>
-        <details class="project-entry" id="p6">
-          <summary>
-            <span class="project-type">플랫폼</span>
-            <span class="entry-heading"><span class="entry-title">사용자 친화형 PaaS 서비스 개발</span><span class="ongoing">진행 중</span></span>
-            <span class="disclosure-mark" aria-hidden="true"></span>
-          </summary>
-          <div class="entry-body">
-            <p class="project-description">Hetzner Cloud와 Proxmox 온프레미스를 결합한 사용자 친화형 PaaS 서비스를 개발하고 있습니다.</p>
-            <ul class="inline-list project-stack" aria-label="사용 기술"><li>Proxmox</li><li>Hetzner Cloud</li><li>Python</li></ul>
-          </div>
-        </details>
-        <details class="project-entry" id="p7">
-          <summary>
-            <span class="project-type">데이터 분석</span>
-            <span class="entry-heading"><span class="entry-title">선형회귀를 이용한 디스크 고갈 시점 예측 모델</span></span>
-            <span class="disclosure-mark" aria-hidden="true"></span>
-          </summary>
-          <div class="entry-body">
-            <p class="project-description">디스크 여유 공간 변화를 선형회귀로 분석해 공간 고갈 시점을 예측하는 모델을 개발했습니다.</p>
-            <ul class="inline-list project-stack" aria-label="사용 기술"><li>Python</li><li>Linear Regression</li></ul>
-          <a class="text-link entry-link" href="https://github.com/bufferof/disk_prediction" target="_blank" rel="noopener noreferrer">GitHub 저장소<svg class="icon" aria-hidden="true"><use href="#i-out"/></svg></a>
-          </div>
-        </details>
-      </div>
-    </div>
-  </section>
+          </article>
 
-  <section class="tech-band" id="stack" aria-labelledby="stack-title">
-    <div class="wrap section-layout">
-      <h2 class="section-title" id="stack-title">사용한 기술</h2>
-      <div>
+          <article class="project-entry featured recovery-case" id="p2" aria-labelledby="p2-title">
+            <h3 id="p2-title">하이브리드 재해 복구</h3>
+            <p class="project-description">온프레미스 Proxmox와 Oracle&nbsp;Cloud로 Pilot&nbsp;Light 복구 환경을 구성했습니다.</p>
+            <details class="project-note">
+              <summary>복구 방식과 기술<svg class="icon" aria-hidden="true"><use href="#i-chevron"/></svg></summary>
+              <div class="detail-content">
+                <dl class="dr-spec" aria-label="Pilot Light 방식의 원리">
+                  <div><dt>평상시</dt><dd>복구에 필요한 핵심 구성만 유지</dd></div>
+                  <div><dt>장애 시</dt><dd>대기 자원을 가동하고 서비스를 복구</dd></div>
+                </dl>
+                <ul class="project-stack" aria-label="사용 기술"><li>Oracle Cloud</li><li>Proxmox</li><li>Cloudflare DNS</li><li>Nginx</li><li>Ubuntu</li></ul>
+              </div>
+            </details>
+          </article>
+          <details class="more-projects" id="more-projects">
+            <summary><span class="when-closed">다른 프로젝트 6개 보기</span><span class="when-open">다른 프로젝트 접기</span><svg class="icon" aria-hidden="true"><use href="#i-chevron"/></svg></summary>
+            <div class="other-projects">
+              <section class="project-group">
+                <h3>인프라 운영·개발</h3>
+                <article class="project-entry" id="monitoring" aria-labelledby="monitoring-title">
+                  <details class="archive-entry">
+                    <summary><h4 id="monitoring-title"><span>호스팅 서비스 모니터링 시스템</span><svg class="icon" aria-hidden="true"><use href="#i-chevron"/></svg></h4></summary>
+                    <div class="entry-body">
+                      <p class="project-description">Proxmox 가상 머신의 CPU와 메모리를 Prometheus로 수집해 Grafana에서 확인했습니다. Uptime Kuma로 서비스 응답을 점검하고, Alertmanager의 장애 알림은 Discord Webhook으로 받도록 구성했습니다.</p>
+                      <ul class="project-stack" aria-label="사용 기술"><li>Proxmox</li><li>Prometheus</li><li>Grafana</li><li>Uptime Kuma</li><li>Alertmanager</li><li>Discord Webhook</li><li>Ubuntu</li></ul>
+                      <a class="text-link entry-link" href="https://vanilla-soccer-414.notion.site/Prometheus-Grafana-Uptime-Kuma-R730XD-396c326597138022b945f5d85a40b128?source=copy_link" target="_blank" rel="noopener noreferrer">Notion 구축 기록<svg class="icon" aria-hidden="true"><use href="#i-out"/></svg></a>
+                    </div>
+                  </details>
+                </article>
+
+                <article class="project-entry" id="p5" aria-labelledby="p5-title">
+                  <details class="archive-entry">
+                    <summary><h4 id="p5-title"><span>VMware → Proxmox 마이그레이션 툴 <small class="ongoing">진행 중</small></span><svg class="icon" aria-hidden="true"><use href="#i-chevron"/></svg></h4></summary>
+                    <div class="entry-body">
+                      <p class="project-description">VMware VM을 Proxmox VM으로 더 간편하게 옮기기 위한 GUI 도구를 제작하고 있습니다.</p>
+                      <ul class="project-stack" aria-label="사용 기술"><li>C++</li><li>Proxmox</li><li>VMware</li><li>Qt GUI</li></ul>
+                    </div>
+                  </details>
+                </article>
+
+                <article class="project-entry" id="p6" aria-labelledby="p6-title">
+                  <details class="archive-entry">
+                    <summary><h4 id="p6-title"><span>사용자 친화형 PaaS 서비스 개발 <small class="ongoing">진행 중</small></span><svg class="icon" aria-hidden="true"><use href="#i-chevron"/></svg></h4></summary>
+                    <div class="entry-body">
+                      <p class="project-description">Hetzner Cloud와 Proxmox 온프레미스를 결합한 사용자 친화형 PaaS 서비스를 개발하고 있습니다.</p>
+                      <ul class="project-stack" aria-label="사용 기술"><li>Proxmox</li><li>Hetzner Cloud</li><li>Python</li></ul>
+                    </div>
+                  </details>
+                </article>
+              </section>
+
+              <section class="project-group">
+                <h3>보안·분석</h3>
+                <article class="project-entry" id="p3" aria-labelledby="p3-title">
+                  <details class="archive-entry">
+                    <summary><h4 id="p3-title"><span>유선 네트워크 신호 분석</span><svg class="icon" aria-hidden="true"><use href="#i-chevron"/></svg></h4></summary>
+                    <div class="entry-body">
+                      <p class="project-description">FFT를 활용해 이더넷 Bitrate의 주파수 성분을 분석하고 코사인파를 재구성했습니다.</p>
+                      <ul class="project-stack" aria-label="사용 기술"><li>FFT</li><li>Python</li><li>iperf3</li></ul>
+                      <a class="text-link entry-link" href="https://docs.google.com/presentation/d/1VvalYrbpwdchXK8Mr6dPP7ACXfKQjgiH/edit?usp=sharing&amp;ouid=101642584827411199881&amp;rtpof=true&amp;sd=true" target="_blank" rel="noopener noreferrer">발표 자료<svg class="icon" aria-hidden="true"><use href="#i-out"/></svg></a>
+                    </div>
+                  </details>
+                </article>
+
+                <article class="project-entry" id="p4" aria-labelledby="p4-title">
+                  <details class="archive-entry">
+                    <summary><h4 id="p4-title"><span>BB84 양자암호 통신 시뮬레이션 웹 개발</span><svg class="icon" aria-hidden="true"><use href="#i-chevron"/></svg></h4></summary>
+                    <div class="entry-body">
+                      <p class="project-description">BB84 양자 키 분배 프로토콜을 웹에서 시뮬레이션하고 시연하는 프로그램을 제작했습니다.</p>
+                      <ul class="project-stack" aria-label="사용 기술"><li>Node.js</li><li>WebSocket</li></ul>
+                      <a class="text-link entry-link" href="https://github.com/bufferof/BB84-Quantum-Cryptography-Communication-Simulation-Web" target="_blank" rel="noopener noreferrer">GitHub 저장소<svg class="icon" aria-hidden="true"><use href="#i-out"/></svg></a>
+                    </div>
+                  </details>
+                </article>
+
+                <article class="project-entry" id="p7" aria-labelledby="p7-title">
+                  <details class="archive-entry">
+                    <summary><h4 id="p7-title"><span>선형회귀를 이용한 디스크 고갈 시점 예측 모델</span><svg class="icon" aria-hidden="true"><use href="#i-chevron"/></svg></h4></summary>
+                    <div class="entry-body">
+                      <p class="project-description">디스크 여유 공간 변화를 선형회귀로 분석해 공간 고갈 시점을 예측하는 모델을 개발했습니다.</p>
+                      <ul class="project-stack" aria-label="사용 기술"><li>Python</li><li>Linear Regression</li></ul>
+                      <a class="text-link entry-link" href="https://github.com/bufferof/disk_prediction" target="_blank" rel="noopener noreferrer">GitHub 저장소<svg class="icon" aria-hidden="true"><use href="#i-out"/></svg></a>
+                    </div>
+                  </details>
+                </article>
+              </section>
+            </div>
+          </details>
+        </div>
+      </div>
+      <div class="section-end"><a class="next-link" href="#stack" aria-label="다음 섹션, 기술 경험" title="기술 경험으로 이동"><svg class="icon" aria-hidden="true"><use href="#i-up"/></svg></a></div>
+    </section>
+
+    <section class="stack-section" id="stack" aria-labelledby="stack-title">
+      <div class="section-body">
+        <h2 id="stack-title" tabindex="-1">기술 경험</h2>
         <div class="stack-tabs" role="tablist" aria-label="기술 분야">
           <button type="button" role="tab" id="tab-infra" aria-controls="panel-infra" aria-selected="true" class="stack-tab">온프레미스</button>
           <button type="button" role="tab" id="tab-cloud" aria-controls="panel-cloud" aria-selected="false" class="stack-tab">클라우드</button>
@@ -185,89 +234,49 @@
         <div class="stack-panels">
           <div class="stack-output" id="panel-infra" role="tabpanel" aria-labelledby="tab-infra" tabindex="0">
             <h3 class="fallback-heading">온프레미스</h3>
-            <p>디렉터리 서비스와 메일 서버를 구성하고, 가상 머신의 스토리지와 모니터링을 연결했습니다.</p>
-            <dl class="stack-tools"><div><dt>가상화</dt><dd>Proxmox</dd></div><div><dt>인증·메일</dt><dd>Samba AD DC, Postfix, Dovecot</dd></div><div><dt>스토리지</dt><dd>NFS, iSCSI</dd></div><div><dt>모니터링</dt><dd>Prometheus, Grafana</dd></div></dl>
-            <div class="related"><span>관련 작업</span><div>
-                <a href="#monitoring">호스팅 모니터링<svg class="icon" aria-hidden="true"><use href="#i-up"/></svg></a>
-                <a href="#p1">본사-지사 사내망<svg class="icon" aria-hidden="true"><use href="#i-up"/></svg></a>
-            </div></div>
+            <p>인증·메일 서버를 구성하고, Proxmox 가상 머신의 스토리지와 모니터링을 연결했습니다.</p>
+            <details class="tool-note">
+              <summary>도구와 관련 프로젝트<svg class="icon" aria-hidden="true"><use href="#i-chevron"/></svg></summary>
+              <dl class="stack-tools"><div><dt>가상화</dt><dd>Proxmox</dd></div><div><dt>인증·메일</dt><dd>Samba AD DC, Postfix, Dovecot</dd></div><div><dt>스토리지</dt><dd>NFS, iSCSI</dd></div><div><dt>모니터링</dt><dd>Prometheus, Grafana</dd></div></dl>
+              <div class="related"><span>관련 작업</span><div>
+                  <a href="#monitoring">호스팅 모니터링</a>
+                  <a href="#p1">본사-지사 사내망</a>
+              </div></div>
+            </details>
           </div>
           <div class="stack-output" id="panel-cloud" role="tabpanel" aria-labelledby="tab-cloud" tabindex="0">
             <h3 class="fallback-heading">클라우드</h3>
-            <p>퍼블릭 클라우드와 온프레미스를 연결해 재해 복구 환경을 구성하고, 두 환경을 함께 쓰는 PaaS를 개발하고 있습니다.</p>
-            <dl class="stack-tools"><div><dt>클라우드</dt><dd>Oracle Cloud, Hetzner Cloud</dd></div><div><dt>가상화·OS</dt><dd>Proxmox, Ubuntu</dd></div><div><dt>DNS·웹</dt><dd>Cloudflare DNS, Nginx</dd></div></dl>
-            <div class="related"><span>관련 작업</span><div>
-                <a href="#p2">하이브리드 DR<svg class="icon" aria-hidden="true"><use href="#i-up"/></svg></a>
-                <a href="#p6">PaaS 서비스<svg class="icon" aria-hidden="true"><use href="#i-up"/></svg></a>
-            </div></div>
+            <p>Oracle Cloud로 재해 복구 환경을 구성했습니다. 지금은 Hetzner Cloud와 Proxmox로 PaaS를 개발하고 있습니다.</p>
+            <details class="tool-note">
+              <summary>도구와 관련 프로젝트<svg class="icon" aria-hidden="true"><use href="#i-chevron"/></svg></summary>
+              <dl class="stack-tools"><div><dt>클라우드</dt><dd>Oracle Cloud, Hetzner Cloud</dd></div><div><dt>가상화·OS</dt><dd>Proxmox, Ubuntu</dd></div><div><dt>DNS·웹</dt><dd>Cloudflare DNS, Nginx</dd></div></dl>
+              <div class="related"><span>관련 작업</span><div>
+                  <a href="#p2">하이브리드 DR</a>
+                  <a href="#p6">PaaS 서비스</a>
+              </div></div>
+            </details>
           </div>
           <div class="stack-output" id="panel-dev" role="tabpanel" aria-labelledby="tab-dev" tabindex="0">
             <h3 class="fallback-heading">개발·분석</h3>
             <p>가상 머신을 옮기는 도구를 만들고, 네트워크 신호와 디스크 사용량을 분석했습니다.</p>
-            <dl class="stack-tools"><div><dt>언어·런타임</dt><dd>Python, C++, Node.js</dd></div><div><dt>GUI·통신</dt><dd>Qt GUI, WebSocket</dd></div><div><dt>분석 기법</dt><dd>FFT, Linear Regression</dd></div></dl>
-            <div class="related"><span>관련 작업</span><div>
-                <a href="#p5">VM 마이그레이션<svg class="icon" aria-hidden="true"><use href="#i-up"/></svg></a>
-                <a href="#p4">BB84<svg class="icon" aria-hidden="true"><use href="#i-up"/></svg></a>
-                <a href="#p7">디스크 고갈 예측<svg class="icon" aria-hidden="true"><use href="#i-up"/></svg></a>
-            </div></div>
+            <details class="tool-note">
+              <summary>도구와 관련 프로젝트<svg class="icon" aria-hidden="true"><use href="#i-chevron"/></svg></summary>
+              <dl class="stack-tools"><div><dt>언어·런타임</dt><dd>Python, C++, Node.js</dd></div><div><dt>GUI·통신</dt><dd>Qt GUI, WebSocket</dd></div><div><dt>분석 기법</dt><dd>FFT, Linear Regression</dd></div></dl>
+              <div class="related"><span>관련 작업</span><div>
+                  <a href="#p5">VM 마이그레이션</a>
+                  <a href="#p4">BB84</a>
+                  <a href="#p7">디스크 고갈 예측</a>
+              </div></div>
+            </details>
           </div>
         </div>
       </div>
-    </div>
-  </section>
-
-  <div class="profile-spread wrap">
-  <section class="profile" id="about" aria-labelledby="about-title">
-    <div class="section-layout">
-      <h2 class="section-title" id="about-title">소개</h2>
-      <div class="bio">
-        <p class="bio-lead">선린인터넷고등학교</p>
-        <p class="education-line">정보보호과 120기 · 2025년 입학, 재학 중</p>
-        <p class="bio-text">처음 보는 기술은 가상 머신에 직접 설치해 보는 편입니다. 온프레미스와 클라우드를 오가며 서비스를 연결하고, 장애를 발견한 뒤 다시 복구하는 과정까지 연습합니다.</p>
-        <dl class="bio-facts">
-          <div><dt>관심 분야</dt><dd>시스템 엔지니어링, 네트워크 인프라, 클라우드, 가상화, 모니터링과 관측, 보안</dd></div>
-        </dl>
-      </div>
-    </div>
-  </section>
-
-  <section class="honors" id="awards" aria-labelledby="awards-title">
-    <div class="section-layout">
-      <h2 class="section-title" id="awards-title">수상 기록</h2>
-      <div class="award-list">
-        <div class="award-year">
-          <h3><time datetime="2026">2026</time></h3>
-          <ul>
-            <li><div><strong>전국기능경기대회</strong><span>IT네트워크시스템</span></div><b>장려상 <small>(9등)</small></b></li>
-            <li><div><strong>서울시 지방기능경기대회</strong><span>IT네트워크시스템</span></div><b>동메달 <small>(3등)</small></b></li>
-            <li><div><strong>전국기능경기대회</strong><span>IT네트워크시스템 · 공모전 직종</span></div><b>2위</b></li>
-            <li><div><strong>네트워킹 캠프</strong><span>교내 인프라 구축대회</span></div><b>1위</b></li>
-          </ul>
-        </div>
-        <div class="award-year">
-          <h3><time datetime="2025">2025</time></h3>
-          <ul><li><div><strong>교내 정보보안 프로젝트</strong><span>IPTIME 취약점 분석을 기반으로 한 미라이봇넷 프로그램 제작</span></div><b>2등</b></li></ul>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  </div>
-
-  <section class="contact" id="contact" aria-labelledby="contact-title">
-    <div class="wrap section-layout">
-      <h2 class="section-title" id="contact-title">연락처</h2>
-      <div class="contact-content">
-        <div class="email-row">
-          <a class="email-link" href="mailto:hewantsone@gmail.com">hewantsone@gmail.com</a>
-          <button type="button" id="copy-email" class="icon-button" title="이메일 주소 복사" aria-label="이메일 주소 복사"><svg class="icon" aria-hidden="true"><use href="#i-copy"/></svg></button>
-        </div>
-        <p class="copy-status" id="copy-status" role="status"></p>
-        <a class="text-link" href="https://github.com/bufferof" target="_blank" rel="noopener noreferrer">GitHub · bufferof<svg class="icon" aria-hidden="true"><use href="#i-out"/></svg></a>
-      </div>
-    </div>
-  </section>
-</main>
-<footer class="site-footer"><div class="wrap"><span>© 2026 정원일</span><a href="#top">맨 위로<svg class="icon" aria-hidden="true"><use href="#i-up"/></svg></a></div></footer>
+      <footer class="section-end site-footer">
+        <span>© 2026 정원일</span>
+        <a href="#top">맨 위로<svg class="icon" aria-hidden="true"><use href="#i-up"/></svg></a>
+      </footer>
+    </section>
+  </main>
+</div>
 </body>
 </html>
